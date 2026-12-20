@@ -209,6 +209,11 @@ function mix(h: string, t: number, to: 'w' | 'k'): string {
   return `rgb(${m(f(1))},${m(f(3))},${m(f(5))})`;
 }
 
+// sqrt curve: 0.25ct → ~46%, 3ct → 65% of stage width; poire 3ct ≈ 60% of stage height
+function diaSizePct(carat: number): number {
+  return Math.round((38 + 27 * Math.sqrt(carat / 3)) * 10) / 10;
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('fr-FR').replace(/ /g, ' ') + ' €';
 }
@@ -379,7 +384,7 @@ export default function Configurateur() {
 
             {/* ── Stage ── */}
             <div className="stage rv" ref={stageRef}>
-              <div className="dia">
+              <div className="dia" style={{ width: `${diaSizePct(sz.carat)}%` }}>
                 <svg ref={svgRef} viewBox="0 0 200 200" aria-hidden="true">
                   <defs>
                     <radialGradient id="gb" cx="40%" cy="35%" r="75%">

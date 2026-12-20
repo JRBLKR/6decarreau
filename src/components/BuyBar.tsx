@@ -16,17 +16,22 @@ export default function BuyBar() {
     function onScroll() {
       const hero = document.getElementById('top');
       const creer = document.getElementById('creer');
+      const footer = document.querySelector('footer');
       if (!hero) return;
 
       const y = window.scrollY;
       const past = y > hero.offsetHeight * 0.7;
 
+      const nearFooter = footer
+        ? footer.getBoundingClientRect().top < window.innerHeight - 40
+        : false;
+
       if (creer) {
         const r = creer.getBoundingClientRect();
         const inCfg = r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.4;
-        setVisible(past && !inCfg);
+        setVisible(past && !inCfg && !nearFooter);
       } else {
-        setVisible(past);
+        setVisible(past && !nearFooter);
       }
     }
 
