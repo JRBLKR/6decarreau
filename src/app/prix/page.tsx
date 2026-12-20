@@ -67,7 +67,7 @@ export default function Prix() {
           <div className="rule" />
 
           <p>
-            Un seul prix par taille : la couleur et la forme sont une question de regard, elles ne changent pas le tarif. Prix TTC pour une pierre unique, cultivée, taillée et polie en Suisse, avec son certificat 6 de carreau, son écrin, son kit de collecte et sa livraison assurée.
+            Un diamant commémoratif, un seul prix par taille : la couleur et la forme sont une question de regard, elles ne changent pas le tarif. Prix TTC pour une pierre unique, cultivée, taillée et polie en Suisse, avec son certificat 6 de carreau, son écrin, son kit de collecte et sa livraison assurée.
           </p>
 
           <h2>Tableau des tarifs</h2>

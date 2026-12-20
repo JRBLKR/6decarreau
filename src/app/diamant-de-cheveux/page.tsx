@@ -67,7 +67,7 @@ export default function DiamantDeCheveux() {
           <div className="rule" />
 
           <p>
-            Quelques cheveux suffisent pour commencer. Leur carbone devient un vrai diamant, cultivé et taillé en Suisse, que vous choisissez en taille, en forme et en couleur. Un souvenir précieux, à porter, offrir ou transmettre.
+            Quelques cheveux suffisent pour commencer. Leur carbone devient un vrai diamant, cultivé et taillé en Suisse, que vous choisissez en taille, en forme et en couleur. Un diamant commémoratif, souvenir précieux d&apos;un moment qui compte, à porter, offrir ou transmettre.
           </p>
 
           <h2>Comment des cheveux deviennent un diamant</h2>

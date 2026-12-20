@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: '%s | 6 de carreau',
   },
   description:
-    'Un vrai diamant de laboratoire, cultivé et taillé en Suisse à partir du carbone de vos cheveux ou des poils de votre compagnon. Certificat inclus.',
+    'Un diamant commémoratif unique, cultivé et taillé en Suisse à partir de vos cheveux ou des poils de votre compagnon. Certificat inclus.',
   metadataBase: new URL('https://6decarreau.com'),
   alternates: { canonical: '/' },
   openGraph: {
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     siteName: '6 de carreau',
     title: 'Diamant de cheveux, cultivé en Suisse | 6 de carreau',
     description:
-      'Un vrai diamant de laboratoire, cultivé et taillé en Suisse à partir du carbone de vos cheveux ou des poils de votre compagnon. Certificat inclus.',
+      'Un diamant commémoratif unique, cultivé et taillé en Suisse à partir de vos cheveux ou des poils de votre compagnon. Certificat inclus.',
     images: [
       {
         url: '/brand/monogramme-carre-fond-blanc.png',
