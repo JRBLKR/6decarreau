@@ -1,16 +1,11 @@
 import type { Metadata } from 'next';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
-import { cardMaxEur } from '@/config/site';
-
 export const metadata: Metadata = {
   title: 'Conditions générales de vente',
   robots: { index: false, follow: false },
 };
 
-function fmt(n: number) {
-  return new Intl.NumberFormat('fr-FR').format(n);
-}
 
 export default function CGV() {
   return (
@@ -34,7 +29,7 @@ export default function CGV() {
           <div className="legal-art">
             <h2>Article 2. Produit.</h2>
             <p>
-              Le Vendeur propose des diamants de laboratoire, personnalisés, cultivés à partir du carbone d&apos;un échantillon de cheveux ou de poils (d&apos;une personne, de plusieurs personnes, par exemple deux mèches réunies dans une même pierre, ou d&apos;un animal) fourni par le Client, complété si nécessaire par un carbone complémentaire, ce dont le Client est informé avant le lancement de la fabrication. La croissance, la taille et le polissage du diamant sont réalisés en Suisse par un laboratoire partenaire sélectionné par le Vendeur. Les caractéristiques (carat, diamètre, couleur, taille de coupe) sont celles choisies lors de la commande. Les couleurs et visuels présentés sont indicatifs. La couleur finale peut varier légèrement, sans que cela constitue un défaut. Le Client peut faire graver au laser, sur le rondiste de la pierre, un texte court (24 caractères au maximum). Le Vendeur ne garantit pas qu&apos;un diamant contient exactement le carbone d&apos;une personne précise.
+              Le Vendeur propose des diamants de laboratoire, personnalisés, cultivés à partir du carbone d&apos;un échantillon de cheveux ou de poils (d&apos;une personne, de plusieurs personnes, par exemple deux mèches réunies dans une même pierre, ou d&apos;un animal) fourni par le Client, complété si nécessaire par un carbone complémentaire, ce dont le Client est informé avant le lancement de la fabrication. La croissance, la taille et le polissage du diamant sont réalisés en Suisse par un laboratoire partenaire sélectionné par le Vendeur. Les caractéristiques (carat, diamètre, couleur, taille de coupe) sont celles choisies lors de la commande. Les couleurs et visuels présentés sont indicatifs. La couleur finale peut varier légèrement, sans que cela constitue un défaut. Le Client peut faire graver au laser, sur le rondiste de la pierre, un texte court. Le Vendeur ne garantit pas qu&apos;un diamant contient exactement le carbone d&apos;une personne précise.
             </p>
           </div>
 
@@ -55,7 +50,7 @@ export default function CGV() {
           <div className="legal-art">
             <h2>Article 5. Paiement.</h2>
             <p>
-              Le prix est payable en deux fois : 50 % à la commande (acompte), 50 % à la fin de la fabrication et avant l&apos;expédition de la pierre (solde). Après la commande, le Vendeur envoie au Client par e-mail un lien de paiement sécurisé et ses coordonnées bancaires. Moyens de paiement : carte bancaire (via le lien de paiement sécurisé) et virement. Au-delà de {fmt(cardMaxEur)} euros par paiement, le règlement se fait par virement. Le Vendeur n&apos;a pas accès aux numéros de carte. En cas de défaut de paiement du solde dans les 30 jours suivant une demande, le Vendeur peut, après mise en demeure restée sans effet, résoudre la vente.
+              Le prix est payable en deux fois : 50 % à la commande (acompte), 50 % à la fin de la fabrication et avant l&apos;expédition de la pierre (solde). Après la commande, le Vendeur envoie au Client par e-mail un lien de paiement sécurisé et ses coordonnées bancaires. Moyens de paiement : carte bancaire (via le lien de paiement sécurisé) et virement. Le Vendeur n&apos;a pas accès aux numéros de carte. En cas de défaut de paiement du solde dans les 30 jours suivant une demande, le Vendeur peut, après mise en demeure restée sans effet, résoudre la vente.
             </p>
           </div>
 
