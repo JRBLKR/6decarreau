@@ -739,6 +739,69 @@ footer small { display: block; margin-top: 22px; color: var(--gris); font-size: 
   .bar .info b { margin-left: 0; }
 }
 
+/* ── Legal & content pages ── */
+.legal-page { background: var(--ivoire); min-height: 70vh; }
+.legal-page > .wrap { max-width: 760px; padding-top: 72px; padding-bottom: 110px; }
+.legal-page h1 { font-size: clamp(28px,4vw,46px); }
+.legal-page .rule { margin: 20px 0 40px; }
+.legal-page h2 { font-size: clamp(16px,2vw,20px); font-weight: 700; font-family: var(--font-quattrocento), sans-serif; letter-spacing: 0; line-height: 1.4; margin: 32px 0 8px; }
+.legal-page p { font-size: 16px; margin-bottom: 14px; line-height: 1.65; }
+.legal-page ul, .legal-page ol { padding-left: 22px; margin-bottom: 16px; }
+.legal-page li { font-size: 16px; margin-bottom: 6px; line-height: 1.6; }
+.legal-page .notice { background: rgba(16,17,22,.04); border-left: 3px solid var(--rouge); padding: 14px 18px; margin: 24px 0; font-size: 14.5px; font-style: italic; color: #5a5a5a; }
+.legal-page table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px; }
+.legal-page thead th { text-align: left; padding: 10px 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #6a6a6a; border-bottom: 2px solid rgba(16,17,22,.15); }
+.legal-page td { padding: 10px 12px; border-bottom: 1px solid rgba(16,17,22,.08); vertical-align: top; }
+.legal-art { border-top: 1px solid rgba(16,17,22,.1); padding-top: 22px; margin-top: 18px; }
+.legal-art:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+
+.prose-page { background: var(--ivoire); min-height: 70vh; }
+.prose-page > .wrap { max-width: 760px; padding-top: 72px; padding-bottom: 110px; }
+.prose-page h1 { font-size: clamp(30px,4.5vw,52px); }
+.prose-page .rule { margin: 20px 0 40px; }
+.prose-page h2 { font-size: clamp(22px,2.8vw,30px); margin: 48px 0 14px; }
+.prose-page p { font-size: 17px; margin-bottom: 16px; line-height: 1.65; }
+.prose-page ul, .prose-page ol { padding-left: 22px; margin-bottom: 16px; }
+.prose-page ol { list-style: none; padding-left: 0; counter-reset: steps; }
+.prose-page ol li { counter-increment: steps; padding-left: 2.4em; position: relative; margin-bottom: 10px; }
+.prose-page ol li:before { content: counter(steps) "."; position: absolute; left: 0; color: var(--rouge); font-family: var(--font-fraunces), serif; font-weight: 300; font-size: 20px; line-height: 1.4; }
+.prose-page li { font-size: 17px; margin-bottom: 8px; line-height: 1.6; }
+.prose-page details { max-width: 100%; }
+.prose-page summary { font-size: 20px; }
+.prose-page details p { font-size: 16px; }
+.prose-page .cta-block { margin-top: 56px; text-align: center; padding: 56px 0; border-top: 1px solid rgba(16,17,22,.1); }
+.prose-page .int-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 50px; padding-top: 30px; border-top: 1px solid rgba(16,17,22,.1); font-size: 14.5px; }
+.prose-page .int-links a { text-decoration: underline; text-underline-offset: 3px; opacity: .8; }
+.prose-page .int-links a:hover { opacity: 1; }
+
+/* ── About portrait layout ── */
+.about-layout { display: grid; grid-template-columns: 280px 1fr; gap: 60px; align-items: start; margin-top: 48px; }
+.about-portrait { position: sticky; top: 84px; }
+.about-portrait img { border-radius: 6px; width: 100%; display: block; }
+.about-caption { margin-top: 12px; font-size: 14px; color: #6a6a6a; }
+.about-caption strong { display: block; font-size: 15.5px; color: var(--noir); font-weight: 700; }
+@media (max-width: 860px) {
+  .about-layout { grid-template-columns: 1fr; }
+  .about-portrait { position: static; max-width: 220px; }
+}
+
+/* ── Price table ── */
+.price-table { width: 100%; border-collapse: collapse; margin: 28px 0; font-size: 16px; }
+.price-table thead th { text-align: left; padding: 10px 16px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #6a6a6a; border-bottom: 2px solid rgba(16,17,22,.15); }
+.price-table td { padding: 12px 16px; border-bottom: 1px solid rgba(16,17,22,.08); }
+.price-table td:last-child { font-family: var(--font-fraunces), serif; font-weight: 300; font-size: 20px; }
+.price-table tr:hover td { background: rgba(16,17,22,.02); }
+
+/* ── History card "En savoir plus" ── */
+.card-more { display: inline-block; margin-top: 10px; margin-right: 14px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.7); text-decoration: underline; text-underline-offset: 3px; }
+.card-more:hover { color: var(--creme); }
+
+/* ── Color swatches (prix page) ── */
+.swatches { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 10px; }
+.swatch-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.swatch-dot { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(16,17,22,.2); }
+.swatch-item span { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #6a6a6a; }
+
 /* ── Modal ── */
 .modal {
   position: fixed;
