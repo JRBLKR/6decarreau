@@ -264,7 +264,7 @@ nav .btn { padding: 11px 20px; font-size: 12px; white-space: nowrap; }
   box-shadow: inset 0 0 0 1px rgba(16,17,22,.07);
   pointer-events: none;
 }
-.stage .dia { width: 65%; } /* 3ct SSR fallback; JS overrides via inline style */
+.stage .dia { width: calc(64% * var(--k, 1)); transition: width .6s var(--ease), height .6s var(--ease); }
 .stage .dia svg { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 26px 30px rgba(16,17,22,.22)); }
 .stage .tag {
   position: absolute;
@@ -458,7 +458,7 @@ nav .btn { padding: 11px 20px; font-size: 12px; white-space: nowrap; }
   .buy { grid-template-columns: minmax(0,1fr); gap: 28px; }
   .buy > * { min-width: 0; }
   .stage { top: 64px; aspect-ratio: auto; height: 250px; z-index: 5; }
-  .stage .dia { width: auto !important; height: 64%; }
+  .stage .dia { width: auto !important; height: calc(66% * var(--k, 1)); }
   .stage .dia svg { height: 100%; width: auto; }
   .sizes { grid-template-columns: 1fr 1fr 1fr; }
   .creer { padding-top: 60px; }

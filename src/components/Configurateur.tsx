@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, useMemo } from 'react';
+import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { colors, sizes, cardMaxEur } from '@/config/pricing-client';
 import { prixIGI } from '@/config/site';
 
@@ -209,9 +209,8 @@ function mix(h: string, t: number, to: 'w' | 'k'): string {
   return `rgb(${m(f(1))},${m(f(3))},${m(f(5))})`;
 }
 
-// sqrt curve: 0.25ct → ~46%, 3ct → 65% of stage width; poire 3ct ≈ 60% of stage height
-function diaSizePct(carat: number): number {
-  return Math.round((38 + 27 * Math.sqrt(carat / 3)) * 10) / 10;
+function diaK(diameterMm: number): number {
+  return 0.5 + 0.5 * (diameterMm - 4) / (9.2 - 4);
 }
 
 function fmt(n: number): string {
@@ -384,7 +383,7 @@ export default function Configurateur() {
 
             {/* ── Stage ── */}
             <div className="stage rv" ref={stageRef}>
-              <div className="dia" style={{ width: `${diaSizePct(sz.carat)}%` }}>
+              <div className="dia" style={{ '--k': diaK(sz.diameterMm) } as React.CSSProperties}>
                 <svg ref={svgRef} viewBox="0 0 200 200" aria-hidden="true">
                   <defs>
                     <radialGradient id="gb" cx="40%" cy="35%" r="75%">
