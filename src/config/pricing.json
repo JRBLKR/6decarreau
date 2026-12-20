@@ -1,0 +1,194 @@
+{
+  "currency": "EUR",
+  "vatIncluded": true,
+  "note": "Un seul prix par taille (celui de la pierre incolore). La couleur n'a aucun impact sur le prix. Regle : prix public Lonite France incolore TTC + 1000 EUR jusqu'a 0,5 ct inclus, puis x 1,1818 arrondi a 100 EUR. Les champs commencant par _ sont internes : ne jamais les exposer cote client. Au-dela de 3 ct : sur devis.",
+  "markupRule": {
+    "flatEur": 1000,
+    "upToCarat": 0.5,
+    "proportionalFactorAbove": 1.1818,
+    "reference": "0,5 ct incolore (1000 / 5500)",
+    "rounding": "nearest 100 EUR"
+  },
+  "colors": [
+    {
+      "id": "ambre",
+      "label": "Ambre",
+      "swatch": "#C98A12",
+      "priceImpact": 0
+    },
+    {
+      "id": "vert",
+      "label": "Vert",
+      "swatch": "#9DB832",
+      "priceImpact": 0
+    },
+    {
+      "id": "rouge",
+      "label": "Rouge",
+      "swatch": "#B5403A",
+      "priceImpact": 0
+    },
+    {
+      "id": "noir",
+      "label": "Noir",
+      "swatch": "#16161A",
+      "priceImpact": 0
+    },
+    {
+      "id": "rose",
+      "label": "Rose",
+      "swatch": "#F0B6CB",
+      "priceImpact": 0
+    },
+    {
+      "id": "bleu",
+      "label": "Bleu",
+      "swatch": "#7FA4D6",
+      "priceImpact": 0
+    },
+    {
+      "id": "incolore",
+      "label": "Incolore",
+      "swatch": "#EEF2F5",
+      "priceImpact": 0
+    }
+  ],
+  "sizes": [
+    {
+      "carat": 0.25,
+      "diameterMm": 4.0,
+      "priceEur": 3900,
+      "orderableOnline": true,
+      "_lonitePublicByColor": {
+        "ambre": 2000,
+        "vert": 2500,
+        "rouge": 2500,
+        "noir": 2500,
+        "rose": 2600,
+        "bleu": 2600,
+        "incolore": 2900
+      }
+    },
+    {
+      "carat": 0.35,
+      "diameterMm": 4.5,
+      "priceEur": 4600,
+      "orderableOnline": true,
+      "_lonitePublicByColor": {
+        "ambre": 3000,
+        "vert": 3300,
+        "rouge": 3300,
+        "noir": 3300,
+        "rose": 3500,
+        "bleu": 3500,
+        "incolore": 3600
+      }
+    },
+    {
+      "carat": 0.5,
+      "diameterMm": 5.1,
+      "priceEur": 6500,
+      "orderableOnline": true,
+      "_lonitePublicByColor": {
+        "ambre": 4000,
+        "vert": 4900,
+        "rouge": 4900,
+        "noir": 4900,
+        "rose": 5200,
+        "bleu": 5200,
+        "incolore": 5500
+      }
+    },
+    {
+      "carat": 0.6,
+      "diameterMm": 5.5,
+      "priceEur": 7700,
+      "orderableOnline": true,
+      "_lonitePublicByColor": {
+        "ambre": 5000,
+        "vert": 6000,
+        "rouge": 6000,
+        "noir": 6000,
+        "rose": 6200,
+        "bleu": 6200,
+        "incolore": 6500
+      }
+    },
+    {
+      "carat": 0.8,
+      "diameterMm": 6.0,
+      "priceEur": 10600,
+      "orderableOnline": true,
+      "_lonitePublicByColor": {
+        "ambre": 6000,
+        "vert": 7200,
+        "rouge": 7200,
+        "noir": 7200,
+        "rose": 8800,
+        "bleu": 8800,
+        "incolore": 9000
+      }
+    },
+    {
+      "carat": 1.0,
+      "diameterMm": 6.5,
+      "priceEur": 16000,
+      "orderableOnline": true,
+      "_lonitePublicByColor": {
+        "ambre": 8500,
+        "vert": 9000,
+        "rouge": 9000,
+        "noir": 9000,
+        "rose": 12500,
+        "bleu": 12500,
+        "incolore": 13500
+      }
+    },
+    {
+      "carat": 1.5,
+      "diameterMm": 7.3,
+      "priceEur": 24600,
+      "orderableOnline": true,
+      "_lonitePublicByColor": {
+        "ambre": 12500,
+        "vert": 14500,
+        "rouge": 14500,
+        "noir": 14500,
+        "rose": 19800,
+        "bleu": 19800,
+        "incolore": 20800
+      }
+    },
+    {
+      "carat": 2.0,
+      "diameterMm": 8.0,
+      "priceEur": 30500,
+      "orderableOnline": true,
+      "_lonitePublicByColor": {
+        "ambre": 16800,
+        "vert": 18800,
+        "rouge": 18800,
+        "noir": 18800,
+        "rose": 23800,
+        "bleu": 23800,
+        "incolore": 25800
+      }
+    },
+    {
+      "carat": 3.0,
+      "diameterMm": 9.2,
+      "priceEur": 50600,
+      "orderableOnline": true,
+      "_lonitePublicByColor": {
+        "ambre": 29800,
+        "vert": 34800,
+        "rouge": 34800,
+        "noir": 34800,
+        "rose": 39800,
+        "bleu": 39800,
+        "incolore": 42800
+      }
+    }
+  ],
+  "cardMaxEur": 10000
+}
