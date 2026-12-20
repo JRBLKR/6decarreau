@@ -21,6 +21,18 @@ export default function Nav() {
     }
   }
 
+  function handleNavLink(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
+    close();
+    if (pathname === '/') {
+      e.preventDefault();
+      const el = document.getElementById(id);
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY - 64;
+      const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top, behavior: rm ? 'auto' : 'smooth' });
+    }
+  }
+
   useEffect(() => {
     if (!open) return;
     const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
@@ -61,11 +73,11 @@ export default function Nav() {
           <span />
         </button>
         <ul className={open ? 'open' : undefined}>
-          <li><a href="#histoires" onClick={close}>Histoires</a></li>
-          <li><a href="#creer" onClick={close}>Votre diamant</a></li>
-          <li><a href="#voyage" onClick={close}>Le processus</a></li>
-          <li><a href="#faq" onClick={close}>Questions</a></li>
-          <li><a className="btn" href="#creer" onClick={close}>Créer mon diamant</a></li>
+          <li><Link href="/#histoires" onClick={(e) => handleNavLink(e, 'histoires')}>Histoires</Link></li>
+          <li><Link href="/#creer" onClick={(e) => handleNavLink(e, 'creer')}>Votre diamant</Link></li>
+          <li><Link href="/#voyage" onClick={(e) => handleNavLink(e, 'voyage')}>Le processus</Link></li>
+          <li><Link href="/#faq" onClick={(e) => handleNavLink(e, 'faq')}>Questions</Link></li>
+          <li><Link className="btn" href="/#creer" onClick={(e) => handleNavLink(e, 'creer')}>Créer mon diamant</Link></li>
         </ul>
       </div>
     </nav>

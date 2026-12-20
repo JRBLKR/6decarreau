@@ -76,7 +76,7 @@ export default function Footer() {
             <h4>Informations</h4>
             <ul>
               <li><a href="/a-propos"><span>À propos</span></a></li>
-              <li><a href="#top"><span>Partenaires</span></a></li>
+              <li><Link href="/"><span>Partenaires</span></Link></li>
               <li><a href="/mentions-legales"><span>Mentions légales</span></a></li>
               <li><a href="/cgv"><span>CGV</span></a></li>
               <li><a href="/confidentialite"><span>Confidentialité</span></a></li>

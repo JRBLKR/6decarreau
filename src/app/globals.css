@@ -118,6 +118,9 @@ h2 { font-size: clamp(32px,4.6vw,56px); }
   .promo span+span:before { margin: 0 5px; }
 }
 
+/* Offset for sticky nav when navigating to hash from another page */
+#histoires, #creer, #voyage, #faq { scroll-margin-top: 72px; }
+
 /* ── Nav ── */
 nav {
   position: sticky;
