@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function Footer() {
   return (
@@ -6,12 +7,14 @@ export default function Footer() {
       <div className="wrap">
         <div className="frow">
           <div className="fbrand">
-            <Image
-              src="/brand/monogramme-rond-noir.png"
-              alt="6 de carreau"
-              width={96}
-              height={96}
-            />
+            <Link href="/" aria-label="6 de carreau, retour à l'accueil">
+              <Image
+                src="/brand/monogramme-rond-noir.png"
+                alt="6 de carreau"
+                width={96}
+                height={96}
+              />
+            </Link>
             <p>Diamants façonnés à partir de vos cheveux, cultivés et taillés en Suisse.</p>
           </div>
 
