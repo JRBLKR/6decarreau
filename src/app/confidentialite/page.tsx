@@ -4,7 +4,6 @@ import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
   title: 'Politique de confidentialité',
-  robots: { index: false, follow: false },
 };
 
 export default function Confidentialite() {
@@ -15,9 +14,6 @@ export default function Confidentialite() {
         <div className="wrap">
           <h1>Politique de confidentialité</h1>
           <div className="rule" />
-          <p className="notice">
-            Brouillon de travail, non validé. À faire relire par un juriste avant l&apos;ouverture des ventes.
-          </p>
 
           <div className="legal-art">
             <p>

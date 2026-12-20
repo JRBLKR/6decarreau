@@ -619,7 +619,7 @@ export default function Configurateur() {
                   value={state.n}
                   onChange={(e) => setState((prev) => ({ ...prev, n: e.target.value.slice(0, 40) }))}
                 />
-                <small className="cert-name-help">Laissez vide si vous préférez nous l&apos;indiquer plus tard.</small>
+                <small className="cert-name-help">Laissez vide : le certificat sera établi à votre nom.</small>
               </div>
 
               {/* Total */}
@@ -682,6 +682,7 @@ export default function Configurateur() {
           <div className="recap-line">
             {sh.label} {'·'} {fmtCarat(sz.carat)} {'·'} {col.label}
             {state.p ? ` · ${OCCASIONS.find((o) => o.id === state.p)?.label ?? ''}` : ''}
+            {` · Cert. : ${state.n.trim() || 'au nom du client'}`}
           </div>
           {tot !== null && (
             <div className="recap-price">
