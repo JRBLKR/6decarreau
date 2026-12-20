@@ -32,7 +32,7 @@ const breadcrumb = {
 const aboutPage = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
-  name: 'À propos — 6 de carreau',
+  name: 'À propos - 6 de carreau',
   url: 'https://6decarreau.com/a-propos',
   mainEntity: {
     '@type': 'Person',

@@ -198,6 +198,7 @@ function clientHtml(d: EmailData): string {
 <html lang="fr">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#F7F2E9;">
+<span style="display:none;max-height:0;overflow:hidden;mso-hide:all;">Nous avons bien reçu votre commande. Votre lien de paiement arrive sous 24&nbsp;h.&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;</span>
 <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F7F2E9;">
 <tr><td align="center" style="padding:30px 20px;">
 <table width="560" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;width:100%;font-family:Georgia,'Times New Roman',serif;color:#101116;font-size:15px;line-height:1.65;">

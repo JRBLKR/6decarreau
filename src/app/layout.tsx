@@ -41,7 +41,7 @@ export const metadata: Metadata = {
         url: '/brand/monogramme-carre-fond-blanc.png',
         width: 1200,
         height: 630,
-        alt: '6 de carreau — diamant de cheveux, cultivé en Suisse',
+        alt: '6 de carreau - diamant de cheveux, cultivé en Suisse',
       },
     ],
   },
