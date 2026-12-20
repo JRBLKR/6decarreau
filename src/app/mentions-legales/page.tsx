@@ -30,7 +30,7 @@ export default function MentionsLegales() {
               <strong>Propriété intellectuelle</strong> : le nom, le logo et les textes du site sont protégés. Toute reproduction sans autorisation est interdite.
             </p>
             <p>
-              <strong>Crédits photographiques</strong> : certaines images, dont des images générées par intelligence artificielle, proviennent de la banque d&apos;images Vecteezy (licence gratuite, qui impose de citer l&apos;auteur). Auteurs : (à compléter).
+              <strong>Crédits photographiques</strong> : certaines images, dont des images générées par intelligence artificielle, proviennent de la banque d&apos;images Vecteezy (licence gratuite, qui impose de citer l&apos;auteur). Auteurs : Tatyana Makarova, Thararat Jandee, Emran Hossain, Irina Kryvasheina, Bolea Ionela Larisa et Oleg Gapeenko.
             </p>
             <p>
               <strong>Nature des produits</strong> : les diamants 6 de carreau sont des diamants de laboratoire.
