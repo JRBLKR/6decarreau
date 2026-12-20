@@ -58,8 +58,21 @@ export default function Footer() {
           </div>
 
           <div className="fcol">
+            <h4>Découvrir</h4>
+            <ul>
+              <li><a href="/diamant-de-cheveux"><span>Diamant de cheveux</span></a></li>
+              <li><a href="/diamant-animal-de-compagnie"><span>Diamant animal</span></a></li>
+              <li><a href="/diamant-naissance"><span>Diamant de naissance</span></a></li>
+              <li><a href="/diamant-mariage"><span>Diamant de mariage</span></a></li>
+              <li><a href="/diamant-de-laboratoire"><span>Diamant de laboratoire</span></a></li>
+              <li><a href="/prix"><span>Tarifs</span></a></li>
+            </ul>
+          </div>
+
+          <div className="fcol">
             <h4>Informations</h4>
             <ul>
+              <li><a href="/a-propos"><span>À propos</span></a></li>
               <li><a href="#top"><span>Partenaires</span></a></li>
               <li><a href="/mentions-legales"><span>Mentions légales</span></a></li>
               <li><a href="/cgv"><span>CGV</span></a></li>
