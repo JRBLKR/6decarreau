@@ -305,13 +305,11 @@ export default function Configurateur() {
     nwRefs.current = pols.slice(N * 2);
     facetsAnimRef.current = facets;
     paint(performance.now());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [facets]);
 
   // Repaint immediately when color changes (wm/dm updated by useMemo above)
   useEffect(() => {
     paint(performance.now());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.c]);
 
   // Start animation loop on mount (no SVG creation — SVG is in JSX)
@@ -378,7 +376,6 @@ export default function Configurateur() {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setState((prev) => ({ ...prev, p: pour }));
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
