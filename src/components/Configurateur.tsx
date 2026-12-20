@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import { colors, sizes, cardMaxEur } from '@/config/pricing-client';
 import { prixIGI } from '@/config/site';
 
@@ -219,11 +220,30 @@ function fmt(n: number): string {
 function fmtCarat(n: number): string { return String(n).replace('.', ',') + ' ct'; }
 function fmtMm(n: number): string { return String(n).replace('.', ',') + ' mm'; }
 
-type State = { f: number; s: number; c: number; p: string | null; igi: boolean; g: string; h: string; };
+const OCCASIONS = [
+  { id: 'animal',       label: 'Animal'       },
+  { id: 'mariage',      label: 'Mariage'      },
+  { id: 'naissance',    label: 'Bébé'         },
+  { id: 'anniversaire', label: 'Anniversaire' },
+  { id: 'autre',        label: 'Autre'        },
+] as const;
+
+type OccasionId = typeof OCCASIONS[number]['id'];
+type State = { f: number; s: number; c: number; p: OccasionId | null; igi: boolean; g: string; h: string; n: string; };
+
+type FormState = {
+  prenom: string; nom: string; email: string; telephone: string; adresse: string;
+  cgv: boolean; hp: string; submitting: boolean; error: string;
+};
 
 export default function Configurateur() {
-  const [state, setState] = useState<State>({ f: 0, s: 2, c: 0, p: null, igi: false, g: '', h: '' });
+  const router = useRouter();
+  const [state, setState] = useState<State>({ f: 0, s: 2, c: 0, p: null, igi: false, g: '', h: '', n: '' });
   const [modalOpen, setModalOpen] = useState(false);
+  const [form, setForm] = useState<FormState>({
+    prenom: '', nom: '', email: '', telephone: '', adresse: '',
+    cgv: false, hp: '', submitting: false, error: '',
+  });
   const [displayPrice, setDisplayPrice] = useState<number>(sizes[2].priceEur);
 
   // Refs for imperative animation (setAttribute on rendered polygons)
@@ -343,10 +363,22 @@ export default function Configurateur() {
   useEffect(() => {
     const handler = (e: Event) => {
       const ce = e as CustomEvent<{ pour: string }>;
-      setState((prev) => ({ ...prev, p: ce.detail.pour }));
+      const val = ce.detail.pour as OccasionId;
+      if (OCCASIONS.some((o) => o.id === val)) setState((prev) => ({ ...prev, p: val }));
     };
     window.addEventListener('setpour', handler);
     return () => window.removeEventListener('setpour', handler);
+  }, []);
+
+  // Read ?pour= URL param on mount (runs once after hydration)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const pour = params.get('pour') as OccasionId | null;
+    if (pour && OCCASIONS.some((o) => o.id === pour)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setState((prev) => ({ ...prev, p: pour }));
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -359,6 +391,41 @@ export default function Configurateur() {
     return sizes[s.s].priceEur + (s.igi ? prixIGI : 0);
   }
 
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (form.hp) return;
+    if (!form.cgv) return;
+    setForm((prev) => ({ ...prev, submitting: true, error: '' }));
+    const sh2 = SHAPES[state.f];
+    const col2 = colors[state.c];
+    const payload = {
+      prenom: form.prenom.trim(), nom: form.nom.trim(),
+      email: form.email.trim(), telephone: form.telephone.trim(),
+      adresse: form.adresse.trim(), cgv: form.cgv, hp: form.hp,
+      forme: sh2.label, tailleIndex: state.s, couleur: col2.label,
+      gravure: state.g.trim(), occasion: state.p ?? '',
+      nomCertificat: state.n.trim(), igi: state.igi, histoire: state.h.trim(),
+    };
+    try {
+      const res = await fetch('/api/commande', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json() as { orderId?: string; error?: string };
+      if (!res.ok) {
+        setForm((prev) => ({ ...prev, submitting: false, error: data.error ?? 'Une erreur est survenue.' }));
+        return;
+      }
+      router.push(`/commande/merci?id=${data.orderId ?? ''}`);
+    } catch {
+      setForm((prev) => ({
+        ...prev, submitting: false,
+        error: 'Une erreur est survenue. Réessayez ou écrivez-nous à contact@6decarreau.com.',
+      }));
+    }
+  }
+
   const tot = calcTotal(state);
   const sz  = sizes[state.s];
   const sh  = SHAPES[state.f];
@@ -368,8 +435,6 @@ export default function Configurateur() {
     return iconSvg(SHAPES[state.f].id, 5 + 14 * (dMm / 9.2), true);
   }
 
-  const escapeHtml = (s: string) =>
-    s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c] ?? c));
 
   return (
     <>
@@ -507,6 +572,20 @@ export default function Configurateur() {
               <div className="opt">
                 <h3><span className="step">5</span>Votre histoire</h3>
                 <p className="sub">Quelques mots sur la personne ou le moment que ce diamant célèbre. Nous nous en inspirons pour préparer votre écrin.</p>
+                <div className="occ-pills">
+                  <span className="occ-label">Pour quelle occasion ?</span>
+                  {OCCASIONS.map((o) => (
+                    <button
+                      key={o.id}
+                      type="button"
+                      className="occ-pill"
+                      aria-pressed={state.p === o.id}
+                      onClick={() => setState((prev) => ({ ...prev, p: prev.p === o.id ? null : o.id }))}
+                    >
+                      {o.label}
+                    </button>
+                  ))}
+                </div>
                 <textarea
                   id="hist"
                   className="hist"
@@ -518,7 +597,7 @@ export default function Configurateur() {
                 <div className="count">{state.h.length} / 500</div>
               </div>
 
-              {/* 6. Certificat IGI */}
+              {/* 6. Certificat */}
               <div className="opt">
                 <h3><span className="step">6</span>Certificat</h3>
                 <p className="sub">Le certificat 6 de carreau est inclus.</p>
@@ -533,6 +612,17 @@ export default function Configurateur() {
                     <small>Certificat indépendant délivré par un laboratoire gemmologique de référence.</small>
                   </span>
                 </button>
+                <input
+                  id="cert-name"
+                  className="cert-name"
+                  type="text"
+                  maxLength={40}
+                  autoComplete="name"
+                  placeholder="Nom à faire figurer sur le certificat"
+                  value={state.n}
+                  onChange={(e) => setState((prev) => ({ ...prev, n: e.target.value.slice(0, 40) }))}
+                />
+                <small className="cert-name-help">Laissez vide si vous préférez nous l&apos;indiquer plus tard.</small>
               </div>
 
               {/* Total */}
@@ -553,7 +643,13 @@ export default function Configurateur() {
                     </div>
                   </div>
                 )}
-                <button className="btn block" onClick={() => setModalOpen(true)}>
+                <button
+                  className="btn block"
+                  onClick={() => {
+                    setForm((prev) => ({ ...prev, submitting: false, error: '' }));
+                    setModalOpen(true);
+                  }}
+                >
                   Commander mon diamant
                 </button>
                 <ul className="incl">
@@ -580,33 +676,91 @@ export default function Configurateur() {
         className={`modal${modalOpen ? ' on' : ''}`}
         role="dialog"
         aria-modal="true"
-        aria-label="Récapitulatif"
+        aria-label="Commander mon diamant"
         onClick={(e) => { if (e.target === e.currentTarget) setModalOpen(false); }}
       >
         <div className="box">
           <button className="x" aria-label="Fermer" onClick={() => setModalOpen(false)}>&times;</button>
-          <h3>Votre diamant</h3>
-          <dl
-            dangerouslySetInnerHTML={{
-              __html:
-                `<dt>Forme</dt><dd>${sh.label}</dd>` +
-                `<dt>Taille</dt><dd>${fmtCarat(sz.carat)}${sh.id === 'brillant' ? ', ' + fmtMm(sz.diameterMm) : ''}</dd>` +
-                `<dt>Couleur</dt><dd>${col.label}</dd>` +
-                (state.p ? `<dt>Pour</dt><dd>${state.p}</dd>` : '') +
-                `<dt>Gravure</dt><dd>${state.g.trim() || 'Aucune'}</dd>` +
-                (state.h.trim() ? `<dt>Votre histoire</dt><dd>${escapeHtml(state.h.trim())}</dd>` : '') +
-                `<dt>Certificat IGI</dt><dd>${state.igi ? 'Oui (+300 €)' : 'Non'}</dd>` +
-                (tot !== null
-                  ? `<dt>Total TTC</dt><dd><b>${fmt(tot)}</b></dd><dt>Acompte</dt><dd>${fmt(tot / 2)}</dd>`
-                  : '<dt>Tarif</dt><dd><b>Sur devis</b></dd>'),
-            }}
-          />
-          <p className="note">
-            Version de présentation : le paiement en ligne sera activé à l&apos;ouverture de la boutique.
-          </p>
-          <p style={{ marginTop: 18 }}>
-            <button className="btn" onClick={() => setModalOpen(false)}>Fermer</button>
-          </p>
+          <h3>Commander mon diamant</h3>
+          <div className="recap-line">
+            {sh.label} {'·'} {fmtCarat(sz.carat)} {'·'} {col.label}
+            {state.p ? ` · ${OCCASIONS.find((o) => o.id === state.p)?.label ?? ''}` : ''}
+          </div>
+          {tot !== null && (
+            <div className="recap-price">
+              <span>Total TTC : <b>{fmt(tot)}</b></span>
+              <span>Acompte : {fmt(tot / 2)}</span>
+            </div>
+          )}
+          <form onSubmit={handleSubmit} noValidate>
+            <div className="form-row">
+              <div className="form-field">
+                <label htmlFor="f-prenom">Prénom</label>
+                <input
+                  id="f-prenom" type="text" required autoComplete="given-name"
+                  value={form.prenom}
+                  onChange={(e) => setForm((prev) => ({ ...prev, prenom: e.target.value }))}
+                />
+              </div>
+              <div className="form-field">
+                <label htmlFor="f-nom">Nom</label>
+                <input
+                  id="f-nom" type="text" required autoComplete="family-name"
+                  value={form.nom}
+                  onChange={(e) => setForm((prev) => ({ ...prev, nom: e.target.value }))}
+                />
+              </div>
+            </div>
+            <div className="form-field">
+              <label htmlFor="f-email">E-mail</label>
+              <input
+                id="f-email" type="email" required autoComplete="email"
+                value={form.email}
+                onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
+              />
+            </div>
+            <div className="form-field">
+              <label htmlFor="f-tel">Téléphone</label>
+              <input
+                id="f-tel" type="tel" required autoComplete="tel"
+                value={form.telephone}
+                onChange={(e) => setForm((prev) => ({ ...prev, telephone: e.target.value }))}
+              />
+            </div>
+            <div className="form-field">
+              <label htmlFor="f-adresse">Adresse de livraison du kit</label>
+              <textarea
+                id="f-adresse" required autoComplete="street-address" rows={3}
+                value={form.adresse}
+                onChange={(e) => setForm((prev) => ({ ...prev, adresse: e.target.value }))}
+              />
+            </div>
+            {/* Honeypot */}
+            <input
+              name="website" type="text" tabIndex={-1} autoComplete="off"
+              aria-hidden="true" value={form.hp}
+              onChange={(e) => setForm((prev) => ({ ...prev, hp: e.target.value }))}
+              style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+            />
+            <div className="form-cgv">
+              <input
+                id="f-cgv" type="checkbox" required
+                checked={form.cgv}
+                onChange={(e) => setForm((prev) => ({ ...prev, cgv: e.target.checked }))}
+              />
+              <label htmlFor="f-cgv">
+                J&apos;ai lu et j&apos;accepte les{' '}
+                <a href="/cgv" target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()}>
+                  conditions générales de vente
+                </a>.
+                Je comprends que ce produit est fabriqué sur mesure et ne peut être remboursé.
+              </label>
+            </div>
+            {form.error && <p className="form-error" role="alert">{form.error}</p>}
+            <button type="submit" className="btn block" disabled={form.submitting || !form.cgv}>
+              {form.submitting ? 'Envoi en cours...' : 'Envoyer ma commande'}
+            </button>
+          </form>
         </div>
       </div>
     </>
