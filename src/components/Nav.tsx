@@ -23,13 +23,15 @@ export default function Nav() {
 
   function handleNavLink(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
     close();
+    e.preventDefault();
     if (pathname === '/') {
-      e.preventDefault();
       const el = document.getElementById(id);
       if (!el) return;
-      const top = el.getBoundingClientRect().top + window.scrollY - 64;
       const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top, behavior: rm ? 'auto' : 'smooth' });
+      el.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
+    } else {
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      window.location.href = '/#' + id;
     }
   }
 

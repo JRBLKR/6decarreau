@@ -4,9 +4,20 @@ import { useEffect } from 'react';
 
 export default function RevealObserver() {
   useEffect(() => {
-    document.documentElement.classList.add('js');
+    // Identify elements already in the viewport BEFORE adding the js class,
+    // so their layout position is unaffected by the translateY(28px) the class applies.
+    const els = Array.from(document.querySelectorAll<HTMLElement>('.rv'));
+    const inView = new Set<HTMLElement>();
+    els.forEach((el) => {
+      const { top, bottom } = el.getBoundingClientRect();
+      if (top < window.innerHeight && bottom > 0) inView.add(el);
+    });
 
-    // Keep scroll-padding-top in sync with the actual rendered nav height
+    // Add js class (hides all .rv elements), then immediately mark in-view ones as revealed.
+    document.documentElement.classList.add('js');
+    inView.forEach((el) => el.classList.add('in'));
+
+    // Keep scroll-padding-top in sync with the actual rendered nav height.
     const nav = document.querySelector('nav');
     if (nav) {
       const updatePadding = () => {
@@ -18,8 +29,8 @@ export default function RevealObserver() {
       ro.observe(nav);
     }
 
-    const els = document.querySelectorAll<HTMLElement>('.rv');
-
+    // Observe remaining elements (not yet in view).
+    const toObserve = els.filter((el) => !inView.has(el));
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(
         (entries) => {
@@ -30,12 +41,12 @@ export default function RevealObserver() {
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.08 }
       );
-      els.forEach((el) => io.observe(el));
+      toObserve.forEach((el) => io.observe(el));
       return () => io.disconnect();
     } else {
-      els.forEach((el) => el.classList.add('in'));
+      toObserve.forEach((el) => el.classList.add('in'));
     }
   }, []);
 
