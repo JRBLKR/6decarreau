@@ -35,7 +35,7 @@ export default async function CommandeMerci({
           </p>
 
           <p>
-            Sous 24 h, Jean-René vous écrira avec votre lien de paiement sécurisé et nos coordonnées bancaires pour l&apos;acompte de 50 %. Dès réception de l&apos;acompte, votre kit de collecte part.
+            Sous 24 h, nous vous contacterons par e-mail avec votre lien de paiement sécurisé et nos coordonnées bancaires pour l&apos;acompte de 50 %. Dès réception de l&apos;acompte, votre kit de collecte part.
           </p>
 
           <p>

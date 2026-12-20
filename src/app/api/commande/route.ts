@@ -223,7 +223,7 @@ ${rows}
 </table>
 <p style="font-weight:bold;margin-bottom:6px;">Et maintenant</p>
 <ol style="margin:0 0 20px;padding-left:20px;">
-<li style="margin-bottom:8px;">Sous 24 h, vous recevez un e-mail de Jean-René avec votre lien de paiement sécurisé et nos coordonnées bancaires. Vous réglez l'acompte comme vous le souhaitez, par carte ou par virement.</li>
+<li style="margin-bottom:8px;">Sous 24 h, nous vous contacterons par e-mail avec votre lien de paiement sécurisé et nos coordonnées bancaires. Vous réglez l'acompte comme vous le souhaitez, par carte ou par virement.</li>
 <li style="margin-bottom:8px;">Dès réception de votre acompte, nous vous envoyons votre kit de collecte, sous quelques jours, avec sa notice et sa fiche d'identification. Nous recommandons environ 5 g de cheveux ou de poils.</li>
 <li style="margin-bottom:8px;">Vous nous renvoyez votre échantillon, protégé. Votre diamant est alors cultivé, taillé et poli en Suisse : comptez ${esc(d.delai)} à compter de la réception de votre échantillon.</li>
 <li>Vous suivez chaque étape, puis votre diamant vous est remis contre signature, avec son écrin et son certificat 6 de carreau.</li>
@@ -264,7 +264,7 @@ function clientText(d: EmailData): string {
     `- Solde de 50 % à la fin de la fabrication, avant l'envoi de votre diamant : ${d.fSolde}`,
     '',
     'Et maintenant',
-    "1. Sous 24 h, vous recevez un e-mail de Jean-René avec votre lien de paiement sécurisé et nos coordonnées bancaires. Vous réglez l'acompte comme vous le souhaitez, par carte ou par virement.",
+    "1. Sous 24 h, nous vous contacterons par e-mail avec votre lien de paiement sécurisé et nos coordonnées bancaires. Vous réglez l'acompte comme vous le souhaitez, par carte ou par virement.",
     "2. Dès réception de votre acompte, nous vous envoyons votre kit de collecte, sous quelques jours, avec sa notice et sa fiche d'identification. Nous recommandons environ 5 g de cheveux ou de poils.",
     `3. Vous nous renvoyez votre échantillon, protégé. Votre diamant est alors cultivé, taillé et poli en Suisse : comptez ${d.delai} à compter de la réception de votre échantillon.`,
     "4. Vous suivez chaque étape, puis votre diamant vous est remis contre signature, avec son écrin et son certificat 6 de carreau.",
